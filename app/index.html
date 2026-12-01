@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="signal-version" content="1">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="Signal: capture customer evidence, score opportunities with RICE, and plan them on a Now / Next / Later board. Works offline; data stays in your browser.">
+<title>Signal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+
+  <aside class="sidebar" id="sidebar" aria-label="Workspace">
+    <div class="brand"><span class="brand-mark" data-icon="logo"></span><span class="brand-name">Signal</span></div>
+    <p class="side-label">Workspace</p>
+    <nav class="side-nav" aria-label="Views">
+      <a class="nav-item" id="nav-board" href="#board" data-view="board"><span data-icon="board"></span><span class="nav-text">Roadmap</span><span class="nav-count" id="count-board">0</span></a>
+      <a class="nav-item" id="nav-matrix" href="#matrix" data-view="matrix"><span data-icon="matrix"></span><span class="nav-text">Matrix</span><span class="nav-count" id="count-matrix">0</span></a>
+      <a class="nav-item" id="nav-evidence" href="#evidence" data-view="evidence"><span data-icon="evidence"></span><span class="nav-text">Evidence</span><span class="nav-count" id="count-evidence">0</span></a>
+    </nav>
+    <div class="side-actions">
+      <button class="side-btn" id="btn-export" type="button"><span data-icon="download"></span>Export</button>
+      <button class="side-btn" id="btn-import" type="button"><span data-icon="upload"></span>Import</button>
+      <button class="side-btn" id="btn-reset" type="button"><span data-icon="refresh"></span>Reset sample data</button>
+      <button class="side-btn" id="btn-clear" type="button"><span data-icon="trash"></span>Clear all</button>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-title"><h1 id="page-title">Roadmap</h1><span class="page-sub" id="page-sub"></span></div>
+      <div class="seg view-switch" id="view-switch" role="group" aria-label="View">
+        <button type="button" data-view="board" aria-pressed="true"><span data-icon="board"></span>Board</button>
+        <button type="button" data-view="matrix" aria-pressed="false"><span data-icon="matrix"></span>Matrix</button>
+      </div>
+      <label class="search" id="search-wrap"><span data-icon="search"></span><span class="sr-only">Search opportunities</span><input id="search" type="search" placeholder="Search opportunities" autocomplete="off"></label>
+      <button class="btn primary" id="add-btn" type="button"><span data-icon="plus"></span>Opportunity</button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="notices"></div>
+
+      <section id="view-board" class="view" aria-label="Roadmap board">
+        <div class="board-wrap" id="board-wrap">
+          <div class="board-main">
+            <div class="seg stage-switch" id="stage-switch" role="group" aria-label="Column"></div>
+            <div class="columns" id="board-columns"></div>
+            <div class="empty" id="empty-board" hidden>
+              <span class="empty-icon" data-icon="board"></span>
+              <h2>No opportunities yet</h2>
+              <p>Add your first opportunity, or restore the sample workspace to look around.</p>
+              <div class="empty-actions"><button class="btn primary" id="empty-add" type="button"><span data-icon="plus"></span>Opportunity</button><button class="btn" id="empty-reset" type="button">Reset sample data</button></div>
+            </div>
+          </div>
+          <aside class="panel" id="panel" aria-label="Opportunity details" hidden><div id="panel-body"></div></aside>
+        </div>
+      </section>
+
+      <section id="view-matrix" class="view" aria-label="Prioritization matrix" hidden>
+        <div class="matrix-grid">
+          <div class="card chart-card">
+            <div class="card-head"><h2>Value vs. effort</h2><p id="chart-sub"></p></div>
+            <div class="chart" id="chart"></div>
+            <div class="empty" id="chart-empty" hidden>
+              <span class="empty-icon" data-icon="matrix"></span>
+              <h2>Not enough to plot yet</h2>
+              <p>The matrix needs at least two opportunities to find the middle of your portfolio.</p>
+            </div>
+          </div>
+          <div class="side-col">
+            <div class="card legend" id="legend"></div>
+            <div class="card selection" id="matrix-selection" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head"><h2>Top opportunities by RICE</h2><p id="table-sub">Reach × impact × confidence ÷ effort, highest first.</p></div>
+          <div class="table-wrap">
+            <table id="rank-table">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Opportunity</th><th scope="col">Theme</th><th scope="col" class="num">Reach</th><th scope="col" class="num">Impact</th><th scope="col" class="num">Confidence</th><th scope="col" class="num">Effort</th><th scope="col" class="num">RICE</th><th scope="col"><span class="sr-only">Score bar</span></th></tr></thead>
+              <tbody id="rank-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-evidence" class="view" aria-label="Evidence inbox" hidden>
+        <div class="ev-grid">
+          <form class="card capture" id="capture" novalidate>
+            <h2 class="capture-title"><button type="button" class="capture-toggle" id="capture-toggle" aria-expanded="false" aria-controls="capture-fields"><span data-icon="bolt"></span><span>Capture a signal</span><span class="capture-chev" data-icon="chevron"></span></button></h2>
+            <div class="capture-fields" id="capture-fields">
+            <div class="field">
+              <label for="ev-quote">Customer quote</label>
+              <textarea id="ev-quote" rows="4" placeholder="Paste what a customer said, in their words."></textarea>
+              <p class="field-error" id="ev-quote-error" role="alert"></p>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="ev-who">Who <span class="opt">optional</span></label><input id="ev-who" type="text" autocomplete="off"></div>
+              <div class="field"><label for="ev-company">Company <span class="opt">optional</span></label><input id="ev-company" type="text" autocomplete="off"></div>
+            </div>
+            <div class="field">
+              <span class="label" id="seg-label">Customer segment</span>
+              <div class="seg chips-seg" id="ev-segment" role="group" aria-labelledby="seg-label"></div>
+            </div>
+            <div class="field"><label for="ev-source">Source</label><span class="select"><select id="ev-source"></select><span data-icon="chevron"></span></span></div>
+            <button class="btn primary wide" id="ev-submit" type="submit"><span data-icon="plus"></span>Capture signal</button>
+            </div>
+          </form>
+          <div class="ev-main">
+            <p class="ev-summary" id="ev-summary"></p>
+            <div class="chips" id="ev-filters" role="group" aria-label="Filter evidence"></div>
+            <div class="stream" id="ev-stream"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Primary">
+  <a class="tab" id="tab-board" href="#board" data-view="board"><span data-icon="board"></span><span>Board</span></a>
+  <a class="tab" id="tab-matrix" href="#matrix" data-view="matrix"><span data-icon="matrix"></span><span>Matrix</span></a>
+  <a class="tab" id="tab-evidence" href="#evidence" data-view="evidence"><span class="tab-icon"><span data-icon="evidence"></span><span class="tab-badge" id="tab-badge" hidden>0</span></span><span>Evidence</span></a>
+  <button class="tab" id="tab-more" type="button" aria-haspopup="dialog"><span data-icon="more"></span><span>More</span></button>
+</nav>
+
+<dialog class="sheet" id="sheet" aria-label="Opportunity details"><div id="sheet-body"></div></dialog>
+
+<dialog class="modal" id="more-dialog" aria-labelledby="more-title">
+  <div class="modal-body">
+    <div class="modal-head"><h2 id="more-title">More</h2><button class="icon-btn" type="button" id="more-close" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="more-list">
+      <button class="more-item" id="more-export" type="button"><span data-icon="download"></span>Export</button>
+      <button class="more-item" id="more-import" type="button"><span data-icon="upload"></span>Import</button>
+      <button class="more-item" id="more-reset" type="button"><span data-icon="refresh"></span>Reset sample data</button>
+      <button class="more-item" id="more-clear" type="button"><span data-icon="trash"></span>Clear all</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="add-dialog" aria-labelledby="add-heading">
+  <form class="modal-body" id="add-form" novalidate>
+    <div class="modal-head"><h2 id="add-heading">New opportunity</h2><button class="icon-btn" type="button" id="add-close" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="field"><label for="add-title">Title</label><input id="add-title" type="text" autocomplete="off"><p class="field-error" id="add-title-error" role="alert"></p></div>
+    <div class="field-row">
+      <div class="field"><label for="add-theme">Theme</label><span class="select"><select id="add-theme"></select><span data-icon="chevron"></span></span></div>
+      <div class="field"><label for="add-stage">Column</label><span class="select"><select id="add-stage"></select><span data-icon="chevron"></span></span></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="add-reach">Reach <span class="opt">users per quarter</span></label><input id="add-reach" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="1000"></div>
+      <div class="field"><label for="add-effort">Effort <span class="opt">person-weeks</span></label><input id="add-effort" type="number" inputmode="decimal" min="0.5" max="52" step="0.5" value="2"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="add-impact">Impact</label><span class="select"><select id="add-impact"></select><span data-icon="chevron"></span></span></div>
+      <div class="field"><label for="add-confidence">Confidence</label><span class="select"><select id="add-confidence"></select><span data-icon="chevron"></span></span></div>
+    </div>
+    <div class="field"><label for="add-note">Note <span class="opt">optional</span></label><textarea id="add-note" rows="3"></textarea></div>
+    <div class="modal-actions"><button class="btn" type="button" id="add-cancel">Cancel</button><button class="btn primary" type="submit" id="add-submit">Add opportunity</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <div class="modal-body">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text" class="confirm-text"></p>
+    <div class="modal-actions"><button class="btn" type="button" id="confirm-cancel">Cancel</button><button class="btn primary" type="button" id="confirm-ok"></button></div>
+  </div>
+</dialog>
+
+<input type="file" id="import-input" accept="application/json,.json" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

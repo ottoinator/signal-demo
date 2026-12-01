@@ -1,0 +1,20 @@
+/* Signal design tokens, translated from the Stitch "Signal Workspace" design system. */
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#F7F6F2; --paper-deep:#F0EEE6; --surface:#FFFFFF; --line:#E6E3DC; --line-strong:#D6D2C8;
+  --ink:#14161F; --ink-soft:#464555; --muted:#6B6A76;
+  --indigo:#4F46E5; --indigo-deep:#3525CD; --indigo-wash:rgba(79,70,229,.08); --indigo-wash-2:rgba(79,70,229,.14);
+  --amber:#F59E0B; --amber-text:#8A5300; --amber-wash:rgba(245,158,11,.12);
+  --emerald:#10B981; --emerald-text:#04704C; --emerald-wash:rgba(16,185,129,.10);
+  --slate:#94A3B8; --danger:#BA1A1A;
+  --shadow:0 1px 2px rgba(20,22,31,.04),0 1px 3px rgba(20,22,31,.03);
+  --shadow-float:0 8px 30px -4px rgba(20,22,31,.07),0 2px 6px -1px rgba(20,22,31,.04);
+  --shadow-lift:0 14px 40px -6px rgba(20,22,31,.10),0 0 0 1px var(--line);
+  --glow:0 0 0 1px var(--indigo),0 6px 24px -6px rgba(79,70,229,.35);
+  --r-sm:.5rem; --r-md:.75rem; --r-lg:1rem; --r-xl:1.25rem; --r-full:9999px;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}

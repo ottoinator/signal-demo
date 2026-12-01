@@ -1,0 +1,20 @@
+{
+  "date": "1 December 2026",
+  "time_request": "12:40",
+  "time_questions": "12:42",
+  "time_screens_until": "12:52",
+  "time_spec": "12:53",
+  "time_plan_review": "12:57",
+  "owner_questions": 3,
+  "stitch_screens": 4,
+  "critic_reviews": 2,
+  "builder_runs": 3,
+  "plan_findings_accepted": 12,
+  "checks": 131,
+  "plan_findings": 12,
+  "time_build_start": "12:58",
+  "time_app_built": "13:17",
+  "time_onepager_built": "13:01",
+  "time_live": "TBD",
+  "build_minutes": "TBD"
+}
