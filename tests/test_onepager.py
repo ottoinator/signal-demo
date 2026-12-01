@@ -54,7 +54,7 @@ def run(browser, base_url, check):
         "no horizontal scroll at 390 px", "no horizontal scroll at 1280 px",
         "tap targets at least 44 px (390 px)", "tap targets at least 44 px (1280 px)",
         "text contrast at least 4.5:1", "only same-origin requests", "all assets return 200",
-        "no console errors", "text at least 13 px", "hero illustration present",
+        "no console errors", "text at least 13 px", "hero illustration present", "timeline times ascend",
     ]
     results = {}
 
@@ -117,6 +117,8 @@ def run(browser, base_url, check):
         small_text = page.evaluate(SMALL_TEXT)
         record("text at least 13 px", not small_text, small_text)
         record("hero illustration present", page.evaluate(HERO), "radar or mockup missing")
+        times = page.eval_on_selector_all("ol.tl time", "els => els.map(e => e.innerText.trim())")
+        record("timeline times ascend", len(times) > 1 and times == sorted(times), times)
     except Exception as error:  # report the remaining checks as failed
         for name in names:
             results.setdefault(name, (False, f"aborted: {error}"))

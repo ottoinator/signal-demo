@@ -10,7 +10,7 @@
   "critic_reviews": 2,
   "builder_runs": 3,
   "plan_findings_accepted": 12,
-  "checks": 131,
+  "checks": 132,
   "plan_findings": 12,
   "time_build_start": "12:58",
   "time_app_built": "13:17",
